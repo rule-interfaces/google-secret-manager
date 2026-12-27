@@ -1,0 +1,10 @@
+{
+  "namespace": "Google.SecretManager",
+  "module": "Google Secret Manager",
+  "root": "/v1",
+  "spelling": {"verb": ":"},
+  "corrections": {"components": {"schemas": {
+    "SecretPayload": {"properties": {"data": {"x-sensitive": true}, "dataCrc32c": {"x-sensitive": true}}},
+    "CloudSqlSingleUserCredentials": {"properties": {"password": {"x-sensitive": true}}}
+  }}}
+}

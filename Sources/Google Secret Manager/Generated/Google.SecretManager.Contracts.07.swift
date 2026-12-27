@@ -1,0 +1,603 @@
+public import Coder
+import Coder_Macros
+public import Form
+import Form_IETF_RFC_3339
+public import Form_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_Form
+import Google_Protocol_Buffers_JSON
+public import Google_SecretManager_Types
+public import HTTP
+import HTTP_Router
+import HTTP_Router_Form
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+public import IETF_RFC_3339
+import IETF_RFC_9110
+public import Interface
+public import JSON
+import JSON_IETF_RFC_3339
+public import JSON_Macros
+
+extension GoogleSecretManagerContracts.API.Projects {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Secrets: Secrets.Interface, Sendable {
+        public protocol Interface {
+            var versions: GoogleSecretManagerContracts.API.Projects.Secrets.Versions { get }
+            func addVersion(
+                projectId: String,
+                secretId: String,
+                _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Request.AddVersion
+            ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion
+            func enableManagedRotation(
+                projectId: String,
+                secretId: String,
+                _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Request.EnableManagedRotation
+            ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion
+            func getIamPolicy(
+                projectId: String,
+                secretId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Request.GetIamPolicyQuery
+            ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Policy
+            func rotateSecret(projectId: String, secretId: String, _ request: JSON) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion
+            func setIamPolicy(
+                projectId: String,
+                secretId: String,
+                _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Request.SetIamPolicy
+            ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Policy
+            func testIamPermissions(
+                projectId: String,
+                secretId: String,
+                _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Request.TestIamPermissions
+            ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.TestIamPermissionsResponse
+            func list(
+                projectId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Request.ListQuery
+            ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.ListSecretsResponse
+            func create(
+                projectId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Request.CreateQuery,
+                _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create
+            ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Secret
+            func get(projectId: String, secretId: String) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Secret
+            func update(
+                projectId: String,
+                secretId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Request.UpdateQuery,
+                _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Request.Update
+            ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Secret
+            func delete(projectId: String, secretId: String, _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Request.DeleteQuery) async throws(Google.SecretManager.Failure)
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets: HTTP.Interface {}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.AddVersion: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        "secrets"
+        HTTP.Segment.Value<String>(ending: ":addVersion")
+        HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Secrets.Request.AddVersion.self)
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/projects"
+        \.projectId
+        "secrets"
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Request.ListQuery.self)
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        "secrets"
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Request.CreateQuery.self)
+        HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create.self)
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/projects"
+        \.projectId
+        "secrets"
+        \.secretId
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "v1/projects"
+        \.projectId
+        "secrets"
+        \.secretId
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Request.UpdateQuery.self)
+        HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Secrets.Request.Update.self)
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v1/projects"
+        \.projectId
+        "secrets"
+        \.secretId
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Request.DeleteQuery.self)
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.EnableManagedRotation: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        "secrets"
+        HTTP.Segment.Value<String>(ending: ":enableManagedRotation")
+        HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Secrets.Request.EnableManagedRotation.self)
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.GetIamPolicy: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/projects"
+        \.projectId
+        "secrets"
+        HTTP.Segment.Value<String>(ending: ":getIamPolicy")
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Request.GetIamPolicyQuery.self)
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.RotateSecret: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        "secrets"
+        HTTP.Segment.Value<String>(ending: ":rotateSecret")
+        HTTP.Body.json(JSON.self)
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.SetIamPolicy: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        "secrets"
+        HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Secrets.Request.SetIamPolicy.self)
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.TestIamPermissions: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        "secrets"
+        HTTP.Segment.Value<String>(ending: ":testIamPermissions")
+        HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Secrets.Request.TestIamPermissions.self)
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets {
+    public enum Request {}
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AddVersion: Hashable, Sendable, JSON.Coded {
+        public var payload: Google.SecretManager.SecretPayload
+
+        public init(payload: Google.SecretManager.SecretPayload) {
+            self.payload = payload
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var filter: String?
+        @Named("pageSize")
+        public var pageSize: Int32?
+        @Named("pageToken")
+        public var pageToken: String?
+
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+            self.filter = filter
+            self.pageSize = pageSize
+            self.pageToken = pageToken
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        @Named("secretId")
+        public var secretId: String?
+
+        public init(secretId: String? = nil) {
+            self.secretId = secretId
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var annotations: [String: String]?
+        @Named("createTime")
+        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("customerManagedEncryption")
+        public var customerManagedEncryption: Google.SecretManager.CustomerManagedEncryption?
+        public var etag: String?
+        @Named("expireTime")
+        public var expireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var labels: [String: String]?
+        public var name: String?
+        @Named("policyMember")
+        public var policyMember: Google.SecretManager.ResourcePolicyMember?
+        public var replication: Google.SecretManager.Replication?
+        public var rotation: Google.SecretManager.Rotation?
+        @Named("secretType")
+        public var secretType: GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create.SecretType?
+        public var state: GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create.State?
+        public var tags: [String: String]?
+        public var topics: [Google.SecretManager.Topic]?
+        public var ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+        @Named("versionAliases")
+        public var versionAliases: [String: Coder::Coder.Text<Int64>]?
+        @Named("versionDestroyTtl")
+        public var versionDestroyTtl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+
+        public init(
+            annotations: [String: String]? = nil,
+            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            customerManagedEncryption: Google.SecretManager.CustomerManagedEncryption? = nil,
+            etag: String? = nil,
+            expireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            labels: [String: String]? = nil,
+            name: String? = nil,
+            policyMember: Google.SecretManager.ResourcePolicyMember? = nil,
+            replication: Google.SecretManager.Replication? = nil,
+            rotation: Google.SecretManager.Rotation? = nil,
+            secretType: GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create.SecretType? = nil,
+            state: GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create.State? = nil,
+            tags: [String: String]? = nil,
+            topics: [Google.SecretManager.Topic]? = nil,
+            ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
+            versionAliases: [String: Coder::Coder.Text<Int64>]? = nil,
+            versionDestroyTtl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil
+        ) {
+            self.annotations = annotations
+            self.createTime = createTime
+            self.customerManagedEncryption = customerManagedEncryption
+            self.etag = etag
+            self.expireTime = expireTime
+            self.labels = labels
+            self.name = name
+            self.policyMember = policyMember
+            self.replication = replication
+            self.rotation = rotation
+            self.secretType = secretType
+            self.state = state
+            self.tags = tags
+            self.topics = topics
+            self.ttl = ttl
+            self.versionAliases = versionAliases
+            self.versionDestroyTtl = versionDestroyTtl
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
+        @Named("updateMask")
+        public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+            self.updateMask = updateMask
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var annotations: [String: String]?
+        @Named("createTime")
+        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("customerManagedEncryption")
+        public var customerManagedEncryption: Google.SecretManager.CustomerManagedEncryption?
+        public var etag: String?
+        @Named("expireTime")
+        public var expireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var labels: [String: String]?
+        public var name: String?
+        @Named("policyMember")
+        public var policyMember: Google.SecretManager.ResourcePolicyMember?
+        public var replication: Google.SecretManager.Replication?
+        public var rotation: Google.SecretManager.Rotation?
+        @Named("secretType")
+        public var secretType: GoogleSecretManagerContracts.API.Projects.Secrets.Request.Update.SecretType?
+        public var state: GoogleSecretManagerContracts.API.Projects.Secrets.Request.Update.State?
+        public var tags: [String: String]?
+        public var topics: [Google.SecretManager.Topic]?
+        public var ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+        @Named("versionAliases")
+        public var versionAliases: [String: Coder::Coder.Text<Int64>]?
+        @Named("versionDestroyTtl")
+        public var versionDestroyTtl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
+
+        public init(
+            annotations: [String: String]? = nil,
+            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            customerManagedEncryption: Google.SecretManager.CustomerManagedEncryption? = nil,
+            etag: String? = nil,
+            expireTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            labels: [String: String]? = nil,
+            name: String? = nil,
+            policyMember: Google.SecretManager.ResourcePolicyMember? = nil,
+            replication: Google.SecretManager.Replication? = nil,
+            rotation: Google.SecretManager.Rotation? = nil,
+            secretType: GoogleSecretManagerContracts.API.Projects.Secrets.Request.Update.SecretType? = nil,
+            state: GoogleSecretManagerContracts.API.Projects.Secrets.Request.Update.State? = nil,
+            tags: [String: String]? = nil,
+            topics: [Google.SecretManager.Topic]? = nil,
+            ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
+            versionAliases: [String: Coder::Coder.Text<Int64>]? = nil,
+            versionDestroyTtl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil
+        ) {
+            self.annotations = annotations
+            self.createTime = createTime
+            self.customerManagedEncryption = customerManagedEncryption
+            self.etag = etag
+            self.expireTime = expireTime
+            self.labels = labels
+            self.name = name
+            self.policyMember = policyMember
+            self.replication = replication
+            self.rotation = rotation
+            self.secretType = secretType
+            self.state = state
+            self.tags = tags
+            self.topics = topics
+            self.ttl = ttl
+            self.versionAliases = versionAliases
+            self.versionDestroyTtl = versionDestroyTtl
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var etag: String?
+
+        public init(etag: String? = nil) {
+            self.etag = etag
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct EnableManagedRotation: Hashable, Sendable, JSON.Coded {
+        @Named("cloudSqlSingleUserCredentials")
+        public var cloudSqlSingleUserCredentials: Google.SecretManager.CloudSqlSingleUserCredentials?
+
+        public init(cloudSqlSingleUserCredentials: Google.SecretManager.CloudSqlSingleUserCredentials? = nil) {
+            self.cloudSqlSingleUserCredentials = cloudSqlSingleUserCredentials
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        @Named("options.requestedPolicyVersion")
+        public var optionsRequestedPolicyVersion: Int32?
+
+        public init(optionsRequestedPolicyVersion: Int32? = nil) {
+            self.optionsRequestedPolicyVersion = optionsRequestedPolicyVersion
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SetIamPolicy: Hashable, Sendable, JSON.Coded {
+        public var policy: Google.SecretManager.Policy
+        @Named("updateMask")
+        public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+
+        public init(policy: Google.SecretManager.Policy, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+            self.policy = policy
+            self.updateMask = updateMask
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TestIamPermissions: Hashable, Sendable, JSON.Coded {
+        public var permissions: [String]?
+
+        public init(permissions: [String]? = nil) {
+            self.permissions = permissions
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create.SecretType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "SECRET_TYPE_UNSPECIFIED": .secretTypeUnspecified
+            case "CLOUD_SQL_DB_CREDENTIALS": .cloudSqlDbCredentials
+            case "ACCESS_KEY": .accessKey
+            case "CERTIFICATE": .certificate
+            case "OTHER_DB_CREDENTIALS": .otherDbCredentials
+            case "OTHER": .other
+            default: .otherValue(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .secretTypeUnspecified: "SECRET_TYPE_UNSPECIFIED"
+        case .cloudSqlDbCredentials: "CLOUD_SQL_DB_CREDENTIALS"
+        case .accessKey: "ACCESS_KEY"
+        case .certificate: "CERTIFICATE"
+        case .otherDbCredentials: "OTHER_DB_CREDENTIALS"
+        case .other: "OTHER"
+        case .otherValue(let value): value
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create.State {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "STATE_UNSPECIFIED": .stateUnspecified
+            case "STATE_ACTIVE": .stateActive
+            case "STATE_RESTORING": .stateRestoring
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .stateUnspecified: "STATE_UNSPECIFIED"
+        case .stateActive: "STATE_ACTIVE"
+        case .stateRestoring: "STATE_RESTORING"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create {
+    public enum SecretType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case secretTypeUnspecified
+        case cloudSqlDbCredentials
+        case accessKey
+        case certificate
+        case otherDbCredentials
+        case other
+        case otherValue(String)
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create {
+    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case stateUnspecified
+        case stateActive
+        case stateRestoring
+        case other(String)
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request.Update.SecretType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "SECRET_TYPE_UNSPECIFIED": .secretTypeUnspecified
+            case "CLOUD_SQL_DB_CREDENTIALS": .cloudSqlDbCredentials
+            case "ACCESS_KEY": .accessKey
+            case "CERTIFICATE": .certificate
+            case "OTHER_DB_CREDENTIALS": .otherDbCredentials
+            case "OTHER": .other
+            default: .otherValue(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .secretTypeUnspecified: "SECRET_TYPE_UNSPECIFIED"
+        case .cloudSqlDbCredentials: "CLOUD_SQL_DB_CREDENTIALS"
+        case .accessKey: "ACCESS_KEY"
+        case .certificate: "CERTIFICATE"
+        case .otherDbCredentials: "OTHER_DB_CREDENTIALS"
+        case .other: "OTHER"
+        case .otherValue(let value): value
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request.Update.State {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "STATE_UNSPECIFIED": .stateUnspecified
+            case "STATE_ACTIVE": .stateActive
+            case "STATE_RESTORING": .stateRestoring
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .stateUnspecified: "STATE_UNSPECIFIED"
+        case .stateActive: "STATE_ACTIVE"
+        case .stateRestoring: "STATE_RESTORING"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request.Update {
+    public enum SecretType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case secretTypeUnspecified
+        case cloudSqlDbCredentials
+        case accessKey
+        case certificate
+        case otherDbCredentials
+        case other
+        case otherValue(String)
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request.Update {
+    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case stateUnspecified
+        case stateActive
+        case stateRestoring
+        case other(String)
+    }
+}
