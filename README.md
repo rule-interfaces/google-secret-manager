@@ -1,10 +1,12 @@
 # google-secret-manager
 
-An unofficial interface for the Google API. Not affiliated with Google.
+An unofficial interface for the Google API. Not affiliated with or endorsed by Google.
 
 Google's Secret Manager API in Swift.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Class: composition.
+
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -12,6 +14,30 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Google Secret Manager", package: "google-secret-manager")`
 - `.product(name: "Google Secret Manager HTTP Client", package: "google-secret-manager")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Google Secret Manager Test Support", package: "google-secret-manager")`
+
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -31,6 +57,160 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### Google_SecretManager_Types
+
+- `Google.SecretManager` (enum)
+- `Google.SecretManager.AccessSecretVersionResponse` (struct)
+- `Google.SecretManager.AuditConfig` (struct)
+- `Google.SecretManager.AuditLogConfig` (struct)
+- `Google.SecretManager.AuditLogConfig.LogType` (enum)
+- `Google.SecretManager.Automatic` (struct)
+- `Google.SecretManager.AutomaticStatus` (struct)
+- `Google.SecretManager.Backup` (struct)
+- `Google.SecretManager.Backup.State` (enum)
+- `Google.SecretManager.Binding` (struct)
+- `Google.SecretManager.CloudSqlSingleUserCredentials` (struct)
+- `Google.SecretManager.CustomerManagedEncryption` (struct)
+- `Google.SecretManager.CustomerManagedEncryptionStatus` (struct)
+- `Google.SecretManager.Expr` (struct)
+- `Google.SecretManager.Failure` (enum)
+- `Google.SecretManager.Failure.Explanation` (struct)
+- `Google.SecretManager.Failure.Refusal` (struct)
+- `Google.SecretManager.Failure.Refusal.Body` (typealias)
+- `Google.SecretManager.Failure.Refusal.Buffer` (typealias)
+- `Google.SecretManager.Failure.Refusal.Failure` (typealias)
+- `Google.SecretManager.Failure.Refusal.Input` (typealias)
+- `Google.SecretManager.Failure.Refusal.Output` (typealias)
+- `Google.SecretManager.ListBackupsResponse` (struct)
+- `Google.SecretManager.ListLocationsResponse` (struct)
+- `Google.SecretManager.ListOperationsResponse` (struct)
+- `Google.SecretManager.ListSecretVersionsResponse` (struct)
+- `Google.SecretManager.ListSecretsResponse` (struct)
+- `Google.SecretManager.Location` (struct)
+- `Google.SecretManager.ManagedRotationStatus` (struct)
+- `Google.SecretManager.ManagedRotationStatus.State` (enum)
+- `Google.SecretManager.Operation` (struct)
+- `Google.SecretManager.Policy` (struct)
+- `Google.SecretManager.Replica` (struct)
+- `Google.SecretManager.ReplicaStatus` (struct)
+- `Google.SecretManager.Replication` (struct)
+- `Google.SecretManager.ReplicationStatus` (struct)
+- `Google.SecretManager.ResourcePolicyMember` (struct)
+- `Google.SecretManager.Rotation` (struct)
+- `Google.SecretManager.Secret` (struct)
+- `Google.SecretManager.Secret.SecretType` (enum)
+- `Google.SecretManager.Secret.State` (enum)
+- `Google.SecretManager.SecretPayload` (struct)
+- `Google.SecretManager.SecretVersion` (struct)
+- `Google.SecretManager.SecretVersion.State` (enum)
+- `Google.SecretManager.Status` (struct)
+- `Google.SecretManager.TestIamPermissionsResponse` (struct)
+- `Google.SecretManager.Topic` (struct)
+- `Google.SecretManager.UserManaged` (struct)
+- `Google.SecretManager.UserManagedStatus` (struct)
+
+### Google_Secret_Manager
+
+- `Google.SecretManager.API` (typealias)
+- `Google.SecretManager.Path` (struct)
+- `Google.SecretManager.Path.Project` (struct)
+- `Google.SecretManager.Path.Project.Location` (struct)
+- `Google.SecretManager.Path.Project.Location.Backup` (struct)
+- `Google.SecretManager.Path.Project.Location.Backups` (struct)
+- `Google.SecretManager.Path.Project.Location.Operation` (struct)
+- `Google.SecretManager.Path.Project.Location.Operations` (struct)
+- `Google.SecretManager.Path.Project.Location.Secret` (struct)
+- `Google.SecretManager.Path.Project.Location.Secret.Version` (struct)
+- `Google.SecretManager.Path.Project.Location.Secret.Versions` (struct)
+- `Google.SecretManager.Path.Project.Location.Secrets` (struct)
+- `Google.SecretManager.Path.Project.Locations` (struct)
+- `Google.SecretManager.Path.Project.Secret` (struct)
+- `Google.SecretManager.Path.Project.Secret.Version` (struct)
+- `Google.SecretManager.Path.Project.Secret.Versions` (struct)
+- `Google.SecretManager.Path.Project.Secrets` (struct)
+- `Google.SecretManager.Path.Projects` (struct)
+- `GoogleSecretManagerContracts` (enum)
+- `GoogleSecretManagerContracts.API` (struct)
+- `GoogleSecretManagerContracts.API.Interface` (protocol)
+- `GoogleSecretManagerContracts.API.Projects` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Interface` (protocol)
+- `GoogleSecretManagerContracts.API.Projects.Locations` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Backups` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Backups.Interface` (protocol)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.Create` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.Create.State` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.CreateQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.DeleteQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.ListQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.Restore` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.Update` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.Update.State` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.UpdateQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Interface` (protocol)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Operations` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Operations.Interface` (protocol)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Operations.Request` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Operations.Request.ListQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Request` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Request.ListQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Interface` (protocol)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.AddVersion` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.Create` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.Create.SecretType` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.Create.State` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.CreateQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.DeleteQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.EnableManagedRotation` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.GetIamPolicyQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.ListQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.SetIamPolicy` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.TestIamPermissions` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.Update` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.Update.SecretType` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.Update.State` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Request.UpdateQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Interface` (protocol)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Request` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Request.Destroy` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Request.Disable` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Request.Enable` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Request.ListQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Interface` (protocol)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.AddVersion` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create.SecretType` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create.State` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.CreateQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.DeleteQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.EnableManagedRotation` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.GetIamPolicyQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.ListQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.SetIamPolicy` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.TestIamPermissions` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.Update` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.Update.SecretType` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.Update.State` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Request.UpdateQuery` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Versions` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Interface` (protocol)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request` (enum)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.Destroy` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.Disable` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.Enable` (struct)
+- `GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.ListQuery` (struct)
+
+### Google_Secret_Manager_Test_Support
+
+- `GoogleSecretManagerContracts.API.Laws` (enum)
 
 ## Operations
 
