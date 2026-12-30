@@ -11,7 +11,7 @@ extension `Google.SecretManager.SecretPayload Tests` {
     static let value = "hunter2-value"
     static let encoded = "aHVudGVyMi12YWx1ZQ=="
     static var payload: Google.SecretManager.SecretPayload {
-        .init(data: .init(bytes: value.utf8.map(Byte.init(bitPattern:))), dataCrc32c: .init(1_234_567_890))
+        .init(data: .init(bytes: value.utf8.map(Byte.init(bitPattern:))), dataCrc32c: .init(text: "1234567890"))
     }
 
     static func printed(_ subject: Any) -> [String] {
