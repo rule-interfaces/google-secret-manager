@@ -13,11 +13,16 @@ extension Google.SecretManager.Path.Project.Secret {
 }
 
 extension Google.SecretManager.Path.Project.Secret.Versions {
-    public func list(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.ListSecretVersionsResponse {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        fields: String? = nil
+    ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.ListSecretVersionsResponse {
         try await self.contract.projects.secrets.versions.list(
             projectId: self.projectId,
             secretId: self.secretId,
-            GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken)
+            GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 }

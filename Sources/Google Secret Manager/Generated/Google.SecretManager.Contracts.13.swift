@@ -16,11 +16,12 @@ extension Google.SecretManager.Path.Project.Locations {
         extraLocationTypes: [String]? = nil,
         filter: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.ListLocationsResponse {
         try await self.contract.projects.locations.list(
             projectId: self.projectId,
-            GoogleSecretManagerContracts.API.Projects.Locations.Request.ListQuery(extraLocationTypes: extraLocationTypes, filter: filter, pageSize: pageSize, pageToken: pageToken)
+            GoogleSecretManagerContracts.API.Projects.Locations.Request.ListQuery(extraLocationTypes: extraLocationTypes, filter: filter, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 }

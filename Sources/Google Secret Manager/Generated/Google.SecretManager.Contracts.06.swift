@@ -16,26 +16,39 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Versions: Versions.Interface, Sendable {
         public protocol Interface {
-            func access(projectId: String, secretId: String, versionId: String) async throws(Google.SecretManager.Failure) -> Google.SecretManager.AccessSecretVersionResponse
+            func access(
+                projectId: String,
+                secretId: String,
+                versionId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.AccessQuery
+            ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.AccessSecretVersionResponse
             func destroy(
                 projectId: String,
                 secretId: String,
                 versionId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.DestroyQuery,
                 _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.Destroy
             ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion
             func disable(
                 projectId: String,
                 secretId: String,
                 versionId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.DisableQuery,
                 _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.Disable
             ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion
             func enable(
                 projectId: String,
                 secretId: String,
                 versionId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.EnableQuery,
                 _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.Enable
             ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion
-            func get(projectId: String, secretId: String, versionId: String) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion
+            func get(
+                projectId: String,
+                secretId: String,
+                versionId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.GetQuery
+            ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion
             func list(
                 projectId: String,
                 secretId: String,
@@ -57,6 +70,7 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Access: HTT
         \.secretId
         "versions"
         HTTP.Segment.Value<String>(ending: ":access")
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.AccessQuery.self)
     }
 }
 
@@ -70,6 +84,7 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Destroy: HT
         \.secretId
         "versions"
         HTTP.Segment.Value<String>(ending: ":destroy")
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.DestroyQuery.self)
         HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.Destroy.self)
     }
 }
@@ -84,6 +99,7 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Disable: HT
         \.secretId
         "versions"
         HTTP.Segment.Value<String>(ending: ":disable")
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.DisableQuery.self)
         HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.Disable.self)
     }
 }
@@ -98,6 +114,7 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Enable: HTT
         \.secretId
         "versions"
         HTTP.Segment.Value<String>(ending: ":enable")
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.EnableQuery.self)
         HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.Enable.self)
     }
 }
@@ -112,6 +129,7 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Get: HTTP.O
         \.secretId
         "versions"
         \.versionId
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.GetQuery.self)
     }
 }
 
@@ -133,6 +151,28 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions {
 }
 
 extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AccessQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DestroyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Destroy: Hashable, Sendable, JSON.Coded {
         public var etag: String?
@@ -144,12 +184,34 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request {
 }
 
 extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DisableQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Disable: Hashable, Sendable, JSON.Coded {
         public var etag: String?
 
         public init(etag: String? = nil) {
             self.etag = etag
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct EnableQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -167,17 +229,30 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request {
 
 extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
         @Named("pageSize")
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }

@@ -13,7 +13,7 @@ extension Google.SecretManager.Path.Project {
 }
 
 extension Google.SecretManager.Path.Project.Location {
-    public func get() async throws(Google.SecretManager.Failure) -> Google.SecretManager.Location {
-        try await self.contract.projects.locations.get(projectId: self.projectId, locationId: self.locationId)
+    public func get(fields: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Location {
+        try await self.contract.projects.locations.get(projectId: self.projectId, locationId: self.locationId, GoogleSecretManagerContracts.API.Projects.Locations.Request.GetQuery(fields: fields))
     }
 }

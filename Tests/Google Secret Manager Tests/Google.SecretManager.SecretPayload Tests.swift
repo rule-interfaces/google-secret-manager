@@ -50,7 +50,7 @@ extension `Google.SecretManager.SecretPayload Tests` {
 
     @Test
     func `no printed call shows the value it sends`() throws {
-        let call = Google.SecretManager.API.Call.projects(.secrets(.addVersion(.init(projectId: "p", secretId: "s", .init(payload: Self.payload)))))
+        let call = Google.SecretManager.API.Call.projects(.secrets(.addVersion(.init(projectId: "p", secretId: "s", .init(), .init(payload: Self.payload)))))
         for text in Self.printed(call) {
             #expect(try !Self.shows(text))
         }
@@ -60,7 +60,7 @@ extension `Google.SecretManager.SecretPayload Tests` {
     func `no printed request shows the database password`() throws {
         let credentials = Google.SecretManager.CloudSqlSingleUserCredentials(instanceId: "i", password: Self.value, username: "u")
         let call = Google.SecretManager.API.Call.projects(
-            .secrets(.enableManagedRotation(.init(projectId: "p", secretId: "s", .init(cloudSqlSingleUserCredentials: credentials))))
+            .secrets(.enableManagedRotation(.init(projectId: "p", secretId: "s", .init(), .init(cloudSqlSingleUserCredentials: credentials))))
         )
         for text in Self.printed(credentials) + Self.printed(call) {
             #expect(!text.contains(Self.value))

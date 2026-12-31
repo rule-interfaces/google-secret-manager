@@ -27,6 +27,7 @@ extension GoogleSecretManagerContracts.API.Projects.Locations {
                 projectId: String,
                 locationId: String,
                 backupId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.RestoreQuery,
                 _ request: GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.Restore
             ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Operation
             func list(
@@ -40,7 +41,12 @@ extension GoogleSecretManagerContracts.API.Projects.Locations {
                 _ query: GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.CreateQuery,
                 _ request: GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.Create
             ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Operation
-            func get(projectId: String, locationId: String, backupId: String) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Backup
+            func get(
+                projectId: String,
+                locationId: String,
+                backupId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.GetQuery
+            ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Backup
             func update(
                 projectId: String,
                 locationId: String,
@@ -97,6 +103,7 @@ extension GoogleSecretManagerContracts.API.Projects.Locations.Backups.Get: HTTP.
         \.locationId
         "backups"
         \.backupId
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.GetQuery.self)
     }
 }
 
@@ -139,6 +146,7 @@ extension GoogleSecretManagerContracts.API.Projects.Locations.Backups.Restore: H
         \.locationId
         "backups"
         HTTP.Segment.Value<String>(ending: ":restore")
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.RestoreQuery.self)
         HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request.Restore.self)
     }
 }
@@ -157,12 +165,14 @@ extension GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, orderBy: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.orderBy = orderBy
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -172,9 +182,11 @@ extension GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("backupId")
         public var backupId: String?
+        public var fields: String?
 
-        public init(backupId: String? = nil) {
+        public init(backupId: String? = nil, fields: String? = nil) {
             self.backupId = backupId
+            self.fields = fields
         }
     }
 }
@@ -223,12 +235,25 @@ extension GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request {
 
 extension GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -279,9 +304,22 @@ extension GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         public var etag: String?
+        public var fields: String?
 
-        public init(etag: String? = nil) {
+        public init(etag: String? = nil, fields: String? = nil) {
             self.etag = etag
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Locations.Backups.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RestoreQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

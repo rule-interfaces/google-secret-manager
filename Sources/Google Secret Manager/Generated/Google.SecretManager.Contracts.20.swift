@@ -20,7 +20,12 @@ extension Google.SecretManager.Path.Project.Location.Operation {
         try await self.contract.projects.locations.operations.cancel(projectId: self.projectId, locationId: self.locationId, operationId: self.operationId)
     }
 
-    public func get() async throws(Google.SecretManager.Failure) -> Google.SecretManager.Operation {
-        try await self.contract.projects.locations.operations.get(projectId: self.projectId, locationId: self.locationId, operationId: self.operationId)
+    public func get(fields: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Operation {
+        try await self.contract.projects.locations.operations.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            operationId: self.operationId,
+            GoogleSecretManagerContracts.API.Projects.Locations.Operations.Request.GetQuery(fields: fields)
+        )
     }
 }

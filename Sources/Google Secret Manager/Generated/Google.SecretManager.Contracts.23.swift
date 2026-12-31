@@ -17,41 +17,56 @@ extension Google.SecretManager.Path.Project.Location.Secret {
 }
 
 extension Google.SecretManager.Path.Project.Location.Secret.Version {
-    public func access() async throws(Google.SecretManager.Failure) -> Google.SecretManager.AccessSecretVersionResponse {
-        try await self.contract.projects.locations.secrets.versions.access(projectId: self.projectId, locationId: self.locationId, secretId: self.secretId, versionId: self.versionId)
+    public func access(fields: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.AccessSecretVersionResponse {
+        try await self.contract.projects.locations.secrets.versions.access(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            secretId: self.secretId,
+            versionId: self.versionId,
+            GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Request.AccessQuery(fields: fields)
+        )
     }
 
-    public func destroy(etag: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
+    public func destroy(fields: String? = nil, etag: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
         try await self.contract.projects.locations.secrets.versions.destroy(
             projectId: self.projectId,
             locationId: self.locationId,
             secretId: self.secretId,
             versionId: self.versionId,
+            GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Request.DestroyQuery(fields: fields),
             GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Request.Destroy(etag: etag)
         )
     }
 
-    public func disable(etag: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
+    public func disable(fields: String? = nil, etag: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
         try await self.contract.projects.locations.secrets.versions.disable(
             projectId: self.projectId,
             locationId: self.locationId,
             secretId: self.secretId,
             versionId: self.versionId,
+            GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Request.DisableQuery(fields: fields),
             GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Request.Disable(etag: etag)
         )
     }
 
-    public func enable(etag: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
+    public func enable(fields: String? = nil, etag: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
         try await self.contract.projects.locations.secrets.versions.enable(
             projectId: self.projectId,
             locationId: self.locationId,
             secretId: self.secretId,
             versionId: self.versionId,
+            GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Request.EnableQuery(fields: fields),
             GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Request.Enable(etag: etag)
         )
     }
 
-    public func get() async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
-        try await self.contract.projects.locations.secrets.versions.get(projectId: self.projectId, locationId: self.locationId, secretId: self.secretId, versionId: self.versionId)
+    public func get(fields: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
+        try await self.contract.projects.locations.secrets.versions.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            secretId: self.secretId,
+            versionId: self.versionId,
+            GoogleSecretManagerContracts.API.Projects.Locations.Secrets.Versions.Request.GetQuery(fields: fields)
+        )
     }
 }

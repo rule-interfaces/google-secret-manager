@@ -27,11 +27,13 @@ extension GoogleSecretManagerContracts.API.Projects {
             func addVersion(
                 projectId: String,
                 secretId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Request.AddVersionQuery,
                 _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Request.AddVersion
             ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion
             func enableManagedRotation(
                 projectId: String,
                 secretId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Request.EnableManagedRotationQuery,
                 _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Request.EnableManagedRotation
             ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion
             func getIamPolicy(
@@ -39,15 +41,22 @@ extension GoogleSecretManagerContracts.API.Projects {
                 secretId: String,
                 _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Request.GetIamPolicyQuery
             ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Policy
-            func rotateSecret(projectId: String, secretId: String, _ request: JSON) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion
+            func rotateSecret(
+                projectId: String,
+                secretId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Request.RotateSecretQuery,
+                _ request: JSON
+            ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion
             func setIamPolicy(
                 projectId: String,
                 secretId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Request.SetIamPolicyQuery,
                 _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Request.SetIamPolicy
             ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Policy
             func testIamPermissions(
                 projectId: String,
                 secretId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Request.TestIamPermissionsQuery,
                 _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Request.TestIamPermissions
             ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.TestIamPermissionsResponse
             func list(
@@ -59,7 +68,11 @@ extension GoogleSecretManagerContracts.API.Projects {
                 _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Request.CreateQuery,
                 _ request: GoogleSecretManagerContracts.API.Projects.Secrets.Request.Create
             ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Secret
-            func get(projectId: String, secretId: String) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Secret
+            func get(
+                projectId: String,
+                secretId: String,
+                _ query: GoogleSecretManagerContracts.API.Projects.Secrets.Request.GetQuery
+            ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.Secret
             func update(
                 projectId: String,
                 secretId: String,
@@ -81,6 +94,7 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.AddVersion: HTTP.Ope
         \.projectId
         "secrets"
         HTTP.Segment.Value<String>(ending: ":addVersion")
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Request.AddVersionQuery.self)
         HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Secrets.Request.AddVersion.self)
     }
 }
@@ -116,6 +130,7 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Get: HTTP.Operation 
         \.projectId
         "secrets"
         \.secretId
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Request.GetQuery.self)
     }
 }
 
@@ -152,6 +167,7 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.EnableManagedRotatio
         \.projectId
         "secrets"
         HTTP.Segment.Value<String>(ending: ":enableManagedRotation")
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Request.EnableManagedRotationQuery.self)
         HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Secrets.Request.EnableManagedRotation.self)
     }
 }
@@ -176,6 +192,7 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.RotateSecret: HTTP.O
         \.projectId
         "secrets"
         HTTP.Segment.Value<String>(ending: ":rotateSecret")
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Request.RotateSecretQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -188,6 +205,7 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.SetIamPolicy: HTTP.O
         \.projectId
         "secrets"
         HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Request.SetIamPolicyQuery.self)
         HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Secrets.Request.SetIamPolicy.self)
     }
 }
@@ -200,12 +218,24 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.TestIamPermissions: 
         \.projectId
         "secrets"
         HTTP.Segment.Value<String>(ending: ":testIamPermissions")
+        HTTP.Query.form(GoogleSecretManagerContracts.API.Projects.Secrets.Request.TestIamPermissionsQuery.self)
         HTTP.Body.json(GoogleSecretManagerContracts.API.Projects.Secrets.Request.TestIamPermissions.self)
     }
 }
 
 extension GoogleSecretManagerContracts.API.Projects.Secrets {
     public enum Request {}
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AddVersionQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
@@ -227,11 +257,13 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -241,9 +273,11 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("secretId")
         public var secretId: String?
+        public var fields: String?
 
-        public init(secretId: String? = nil) {
+        public init(secretId: String? = nil, fields: String? = nil) {
             self.secretId = secretId
+            self.fields = fields
         }
     }
 }
@@ -318,12 +352,25 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
 
 extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -408,6 +455,17 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
 }
 
 extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct EnableManagedRotationQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct EnableManagedRotation: Hashable, Sendable, JSON.Coded {
         @Named("cloudSqlSingleUserCredentials")
@@ -424,9 +482,33 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
     public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
         @Named("options.requestedPolicyVersion")
         public var optionsRequestedPolicyVersion: Int32?
+        public var fields: String?
 
-        public init(optionsRequestedPolicyVersion: Int32? = nil) {
+        public init(optionsRequestedPolicyVersion: Int32? = nil, fields: String? = nil) {
             self.optionsRequestedPolicyVersion = optionsRequestedPolicyVersion
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RotateSecretQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -441,6 +523,17 @@ extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
         public init(policy: Google.SecretManager.Policy, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
             self.policy = policy
             self.updateMask = updateMask
+        }
+    }
+}
+
+extension GoogleSecretManagerContracts.API.Projects.Secrets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct TestIamPermissionsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

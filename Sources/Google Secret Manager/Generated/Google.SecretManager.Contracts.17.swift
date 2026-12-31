@@ -17,12 +17,19 @@ extension Google.SecretManager.Path.Project.Location.Operations {
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
     ) async throws(Google.SecretManager.Failure) -> Google.SecretManager.ListOperationsResponse {
         try await self.contract.projects.locations.operations.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleSecretManagerContracts.API.Projects.Locations.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+            GoogleSecretManagerContracts.API.Projects.Locations.Operations.Request.ListQuery(
+                filter: filter,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
+            )
         )
     }
 }

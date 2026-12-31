@@ -14,38 +14,51 @@ extension Google.SecretManager.Path.Project.Secret {
 }
 
 extension Google.SecretManager.Path.Project.Secret.Version {
-    public func access() async throws(Google.SecretManager.Failure) -> Google.SecretManager.AccessSecretVersionResponse {
-        try await self.contract.projects.secrets.versions.access(projectId: self.projectId, secretId: self.secretId, versionId: self.versionId)
+    public func access(fields: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.AccessSecretVersionResponse {
+        try await self.contract.projects.secrets.versions.access(
+            projectId: self.projectId,
+            secretId: self.secretId,
+            versionId: self.versionId,
+            GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.AccessQuery(fields: fields)
+        )
     }
 
-    public func destroy(etag: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
+    public func destroy(fields: String? = nil, etag: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
         try await self.contract.projects.secrets.versions.destroy(
             projectId: self.projectId,
             secretId: self.secretId,
             versionId: self.versionId,
+            GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.DestroyQuery(fields: fields),
             GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.Destroy(etag: etag)
         )
     }
 
-    public func disable(etag: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
+    public func disable(fields: String? = nil, etag: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
         try await self.contract.projects.secrets.versions.disable(
             projectId: self.projectId,
             secretId: self.secretId,
             versionId: self.versionId,
+            GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.DisableQuery(fields: fields),
             GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.Disable(etag: etag)
         )
     }
 
-    public func enable(etag: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
+    public func enable(fields: String? = nil, etag: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
         try await self.contract.projects.secrets.versions.enable(
             projectId: self.projectId,
             secretId: self.secretId,
             versionId: self.versionId,
+            GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.EnableQuery(fields: fields),
             GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.Enable(etag: etag)
         )
     }
 
-    public func get() async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
-        try await self.contract.projects.secrets.versions.get(projectId: self.projectId, secretId: self.secretId, versionId: self.versionId)
+    public func get(fields: String? = nil) async throws(Google.SecretManager.Failure) -> Google.SecretManager.SecretVersion {
+        try await self.contract.projects.secrets.versions.get(
+            projectId: self.projectId,
+            secretId: self.secretId,
+            versionId: self.versionId,
+            GoogleSecretManagerContracts.API.Projects.Secrets.Versions.Request.GetQuery(fields: fields)
+        )
     }
 }
